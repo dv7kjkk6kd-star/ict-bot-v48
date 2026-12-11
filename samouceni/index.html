@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samoučení — ICT bot v48</title>
+<meta name="description" content="Jak se robot učí ze svých obchodů a co by udělalo jiné nastavení učení.">
+<meta name="theme-color" content="#0b1240">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Samoučení — ICT bot v48">
+<meta property="og:description" content="Jak se robot učí ze svých obchodů a co by udělalo jiné nastavení učení.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/ict-bot-v48/samouceni/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/ict-bot-v48/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="cs"></div><span>robot se probouzí…</span></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap"><div class="bar">
+  <a class="logo" href="../" aria-label="ICT bot v48, úvod"><svg viewBox="0 0 30 30" aria-hidden="true"><rect class="c" x="4" y="10" width="5" height="14" rx="1.5" fill="#22f59a"/><rect class="c" x="12.5" y="5" width="5" height="16" rx="1.5" fill="#ff5d6c"/><rect class="c" x="21" y="3" width="5" height="22" rx="1.5" fill="#3b6cff"/></svg><span>ICT bot v48</span></a>
+  <nav id="nav" aria-label="Stránky"><a href="../vysledky/">Výsledky</a><a href="../tradeify/">Tradeify 50k</a><a href="../samouceni/" aria-current="page">Samoučení</a><a href="../strategie/">Strategie</a></nav>
+  <button class="theme" type="button" aria-label="Přepnout světlý a tmavý režim">☀️</button>
+  <a class="btn primary mag" href="../tradeify/">Projde Tradeify? 🏁</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+</div></div></header>
+<main>
+<section class="first s-navy">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>03 · Samoučení</span><h1 class="split" data-auto>Učí se z každého obchodu.</h1></div>
+      <p class="reveal">Po každém obchodu si robot zapíše, v jaké situaci vznikl a kolik R přinesl. Situace, které dlouhodobě prodělávají, pak obchoduje jen zkušebně. Rozhoduje vždy jen z minulosti, takže backtest neklame.</p>
+    </div>
+    <div class="win reveal"><div class="win-bar"><i></i><i></i><i></i><span class="t">ict-bot — samoučení — zsh</span></div><div class="win-body"><div id="agent"></div><button class="replay" id="replay" type="button">↻ Přehrát znovu</button></div></div>
+  </div>
+</section>
+
+<section class="s-sun light" id="toy">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow" style="color:#5a4300"><i></i>Hračka</span><h2 class="split">Nastav učení líp než robot.</h2></div>
+      <p class="reveal" style="color:#5a4300">Posuň jezdce a robot znovu projde všech 45 obchodů od začátku, poctivě krok po kroku. Číslo ukazuje, kolik R učení přidalo nebo vzalo.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel reveal ctl">
+        <div><label for="lStart">Učit se od</label><input id="lStart" type="range" min="5" max="40" step="1" value="20"><span id="lStartOut" style="font-weight:700"></span></div>
+        <div><label for="lMinN">Situaci hodnotit po</label><input id="lMinN" type="range" min="3" max="15" step="1" value="8"><span id="lMinNOut" style="font-weight:700"></span></div>
+        <div><label for="lMinR">Špatná situace = průměr pod</label><input id="lMinR" type="range" min="-0.6" max="0.3" step="0.05" value="-0.1"><span id="lMinROut" style="font-weight:700"></span></div>
+        <div><label for="lProbe">Ve špatné situaci obchodovat</label><input id="lProbe" type="range" min="0" max="1" step="0.02" value="0.34"><span id="lProbeOut" style="font-weight:700"></span></div>
+        <button class="btn ghost mag" id="lReset" type="button">↺ Nastavení z v48</button>
+      </div>
+      <div class="dark-panel reveal" aria-live="polite">
+        <small style="font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#a3aad6">Učení přidalo</small>
+        <div class="big num" id="lDiff">0 R</div>
+        <p id="lTxt" style="color:#c9cff5;margin:8px 0 18px"></p>
+        <ul class="flags" id="lFlags"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-cream light">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Mapa situací</span><h2 class="split">Kde se mu daří a kde ne.</h2></div>
+      <p class="reveal">Každá dlaždice je jedna situace (aspoň 3 obchody) a její průměrný výsledek v R po všech 45 obchodech. Zelená vydělává, červená prodělává. Orámované jsou ty, kterým by robot s nastavením nahoře teď nedůvěřoval.</p>
+    </div>
+    <div class="heat reveal" id="heat"></div>
+    <p class="reveal" style="margin-top:30px;max-width:780px"><b>Poctivě:</b> 45 obchodů je na učení málo. Spolehlivé závěry potřebují stovky obchodů, do té doby robot v nejisté situaci jen zmenší riziko a nic úplně nezakáže. Samoučení v Pine přidává v48 a dnes ho zatím stálo 1,8 R. Dvě ze tří situací, kterým nedůvěřoval, vyhrály.</p>
+  </div>
+</section>
+<section class="s-next"><div class="wrap">
+  <a class="next" href="../strategie/"><small>Další kapitola</small><h2>Strategie</h2><span class="arr" aria-hidden="true">→</span></a>
+  <div class="pager"><a data-prev href="../tradeify/">← Tradeify 50k</a><span>03 / 04</span><a data-next href="../strategie/">Strategie →</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <b style="color:#fff">Zdroje a poctivě</b>
+  <ol>
+    <li>Obchody: export z TradingView, strategie „ICT MNQ v48“, Deep Backtesting 365 dní, MNQ1! 1m, provize 0,5 $/kontrakt, skluz 2 ticky (staženo 11. 12. 2026).</li>
+    <li>Pravidla Tradeify 50k (cíl 3 000 $, EOD trailing drawdown 2 000 $, Select 40 % konzistence, Growth denní limit 1 250 $): přehledy <a href="https://tradeharbor.co/prop-firm-rules/tradeify" target="_blank" rel="noopener">TradeHarbor</a>, <a href="https://proea.app/en/blog/tradeify-consistency-rule" target="_blank" rel="noopener">ProEA</a> a <a href="https://www.quantvps.com/blog/tradeify-review-and-payout-rules" target="_blank" rel="noopener">QuantVPS</a> (září–prosinec 2026). Před nákupem ověř v dashboardu Tradeify.</li>
+    <li>Všechny výpočty na webu (statistiky, simulace pokusů, samoučení) běží v prohlížeči z těch samých 45 obchodů; kontroly výsledků jsou v konzoli.</li>
+  </ol>
+  <p>Backtest není záruka budoucích výsledků. Simulace přehrává skutečné obchody, ale bot ve skutečnosti velikost pozice počítá podle zůstatku, takže živě to vyjde jinak. Není to investiční doporučení. Osobní projekt, ne oficiální stránka Tradeify ani TradingView.</p>
+</div><div class="wordmark" aria-hidden="true">v48</div></footer>
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

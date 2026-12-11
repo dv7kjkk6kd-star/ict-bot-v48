@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Výsledky za 365 dní — ICT bot v48</title>
+<meta name="description" content="Equity křivka, měsíce, modely a všech 45 obchodů robota ICT MNQ v48.">
+<meta name="theme-color" content="#0b1240">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Výsledky za 365 dní — ICT bot v48">
+<meta property="og:description" content="Equity křivka, měsíce, modely a všech 45 obchodů robota ICT MNQ v48.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/ict-bot-v48/vysledky/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/ict-bot-v48/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="cs"></div><span>robot se probouzí…</span></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap"><div class="bar">
+  <a class="logo" href="../" aria-label="ICT bot v48, úvod"><svg viewBox="0 0 30 30" aria-hidden="true"><rect class="c" x="4" y="10" width="5" height="14" rx="1.5" fill="#22f59a"/><rect class="c" x="12.5" y="5" width="5" height="16" rx="1.5" fill="#ff5d6c"/><rect class="c" x="21" y="3" width="5" height="22" rx="1.5" fill="#3b6cff"/></svg><span>ICT bot v48</span></a>
+  <nav id="nav" aria-label="Stránky"><a href="../vysledky/" aria-current="page">Výsledky</a><a href="../tradeify/">Tradeify 50k</a><a href="../samouceni/">Samoučení</a><a href="../strategie/">Strategie</a></nav>
+  <button class="theme" type="button" aria-label="Přepnout světlý a tmavý režim">☀️</button>
+  <a class="btn primary mag" href="../tradeify/">Projde Tradeify? 🏁</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+</div></div></header>
+<main>
+<section class="first s-navy">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>01 · Výsledky</span><h1 class="split" data-auto>365 dní. 45 obchodů. Jedna křivka.</h1></div>
+      <p class="reveal">Najeď myší na graf a uvidíš každý obchod. Žluté tečky jsou dny, kdy by bot splnil Tradeify (bez časového limitu). Červené sloupky jsou propady pod předchozí vrchol.</p>
+    </div>
+    <div class="dark-panel reveal">
+      <div class="chart" id="equity" role="img" aria-label="Equity křivka robota za 365 dní, od 0 do +5 708 dolarů"><svg></svg><div class="tip"></div></div>
+      <div class="legend"><span><i style="background:#22f59a"></i>zisk celkem (po uzavření obchodu)</span><span><i style="background:#ff5d6c"></i>propad od vrcholu</span><span><i style="background:#ffd84d"></i>cíl Tradeify</span></div>
+    </div>
+    <div class="grid3" style="margin-top:20px">
+      <div class="kpi reveal"><small>Zisk celkem</small><b class="pos num" data-count="5708" data-pre="+" data-suf=" $">0</b><span>hrubý zisk 10 394 $, ztráty 4 686 $</span></div>
+      <div class="kpi reveal"><small>Největší propad</small><b class="neg num" data-count="967" data-pre="−" data-suf=" $">0</b><span>od vrcholu 6 675 $ (20. 10.) do konce</span></div>
+      <div class="kpi reveal"><small>Úspěšnost</small><b class="num" data-count="42.2" data-dec="1" data-suf=" %">0</b><span>19 výher, 26 ztrát (z toho 9× jen break-even)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-cream light">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Po měsících</span><h2 class="split">Léto vydělalo, zima <span class="hl">čekala.</span></h2></div>
+      <p class="reveal">V březnu a červnu bot neudělal ani jeden obchod: setupy nesplnily všechny podmínky. Nejlepší bylo září (+2 608 $).</p>
+    </div>
+    <div class="panel reveal"><div class="months" id="months"></div></div>
+  </div>
+</section>
+
+<section class="s-navy">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Modely a R</span><h2 class="split">Short CISD je tichý šampion.</h2></div>
+      <p class="reveal">Každý obchod skončí jedním ze tří způsobů: cíl 2R, break-even (stop posunutý na vstup po 1R) nebo stop-loss. Žádný jiný výsledek neexistuje.</p>
+    </div>
+    <div class="grid2">
+      <div class="dark-panel reveal"><h3 style="margin-bottom:22px">Podle modelu</h3><div id="models"></div></div>
+      <div class="dark-panel reveal"><h3 style="margin-bottom:22px">Jak obchody končí</h3><div class="hist" id="hist"></div><p style="color:#a3aad6;font-size:14px;margin-top:16px">Výhra je vždy ~2× větší než ztráta, proto stačí 42 % úspěšnost.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-mint light">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Radar obchodů</span><h2 class="split">Přehraj si rok za minutu.</h2></div>
+      <p class="reveal">Obchody naskakují jeden po druhém, jak šly v čase. Níž je celá tabulka s filtry.</p>
+    </div>
+    <div class="win reveal" style="margin-bottom:30px"><div class="win-bar"><i></i><i></i><i></i><span class="t">radar — ict-bot v48 — obchody</span></div><div class="win-body"><div class="feed" id="feed" aria-live="off"></div></div></div>
+    <div class="filters reveal">
+      <label class="sr" for="fSide">Směr</label><select id="fSide"><option value="">Long i short</option><option value="L">Jen long</option><option value="S">Jen short</option></select>
+      <label class="sr" for="fModel">Model</label><select id="fModel"><option value="">Všechny modely</option><option value="5m CISD">5m CISD</option><option value="continuation">continuation FVG</option></select>
+      <label class="sr" for="fExit">Konec</label><select id="fExit"><option value="">Všechny konce</option><option value="TP">Cíl 2R</option><option value="BE">Break-even</option><option value="SL">Stop-loss</option></select>
+      <span id="tcount" style="font-weight:700"></span>
+    </div>
+    <div class="tbl-wrap reveal"><table><thead><tr><th>#</th><th>Vstup</th><th>Směr</th><th>Model</th><th>Konec</th><th class="r">Kontr.</th><th class="r">SL (b.)</th><th class="r">R</th><th class="r">Výsledek</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </div>
+</section>
+<section class="s-next"><div class="wrap">
+  <a class="next" href="../tradeify/"><small>Další kapitola</small><h2>Tradeify 50k</h2><span class="arr" aria-hidden="true">→</span></a>
+  <div class="pager"><a data-prev href="../">← Úvod</a><span>01 / 04</span><a data-next href="../tradeify/">Tradeify 50k →</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <b style="color:#fff">Zdroje a poctivě</b>
+  <ol>
+    <li>Obchody: export z TradingView, strategie „ICT MNQ v48“, Deep Backtesting 365 dní, MNQ1! 1m, provize 0,5 $/kontrakt, skluz 2 ticky (staženo 11. 12. 2026).</li>
+    <li>Pravidla Tradeify 50k (cíl 3 000 $, EOD trailing drawdown 2 000 $, Select 40 % konzistence, Growth denní limit 1 250 $): přehledy <a href="https://tradeharbor.co/prop-firm-rules/tradeify" target="_blank" rel="noopener">TradeHarbor</a>, <a href="https://proea.app/en/blog/tradeify-consistency-rule" target="_blank" rel="noopener">ProEA</a> a <a href="https://www.quantvps.com/blog/tradeify-review-and-payout-rules" target="_blank" rel="noopener">QuantVPS</a> (září–prosinec 2026). Před nákupem ověř v dashboardu Tradeify.</li>
+    <li>Všechny výpočty na webu (statistiky, simulace pokusů, samoučení) běží v prohlížeči z těch samých 45 obchodů; kontroly výsledků jsou v konzoli.</li>
+  </ol>
+  <p>Backtest není záruka budoucích výsledků. Simulace přehrává skutečné obchody, ale bot ve skutečnosti velikost pozice počítá podle zůstatku, takže živě to vyjde jinak. Není to investiční doporučení. Osobní projekt, ne oficiální stránka Tradeify ani TradingView.</p>
+</div><div class="wordmark" aria-hidden="true">v48</div></footer>
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

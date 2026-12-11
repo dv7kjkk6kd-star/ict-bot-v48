@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICT bot v48 — robot, který se učí sám</title>
+<meta name="description" content="Výsledky tradingového robota ICT MNQ v48 za 365 dní: +5 708 $, profit factor 2,2 a simulace Tradeify 50k.">
+<meta name="theme-color" content="#0b1240">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ICT bot v48 — robot, který se učí sám">
+<meta property="og:description" content="Výsledky tradingového robota ICT MNQ v48 za 365 dní: +5 708 $, profit factor 2,2 a simulace Tradeify 50k.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/ict-bot-v48/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/ict-bot-v48/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="cs"></div><span>robot se probouzí…</span></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap"><div class="bar">
+  <a class="logo" href="./" aria-label="ICT bot v48, úvod"><svg viewBox="0 0 30 30" aria-hidden="true"><rect class="c" x="4" y="10" width="5" height="14" rx="1.5" fill="#22f59a"/><rect class="c" x="12.5" y="5" width="5" height="16" rx="1.5" fill="#ff5d6c"/><rect class="c" x="21" y="3" width="5" height="22" rx="1.5" fill="#3b6cff"/></svg><span>ICT bot v48</span></a>
+  <nav id="nav" aria-label="Stránky"><a href="vysledky/">Výsledky</a><a href="tradeify/">Tradeify 50k</a><a href="samouceni/">Samoučení</a><a href="strategie/">Strategie</a></nav>
+  <button class="theme" type="button" aria-label="Přepnout světlý a tmavý režim">☀️</button>
+  <a class="btn primary mag" href="tradeify/">Projde Tradeify? 🏁</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+</div></div></header>
+<main>
+<section class="hero" aria-labelledby="h1">
+  <canvas id="vale" role="img" aria-label="Krajina ze svítících teček, jejíž kopce kopírují equity křivku robota"></canvas>
+  <span class="floaty" style="right:8%;top:24%" aria-hidden="true">🤖</span>
+  <span class="floaty" style="right:16%;bottom:22%;animation-delay:-3s" aria-hidden="true">📈</span>
+  <span class="floaty" style="left:4%;bottom:14%;animation-delay:-1.5s" aria-hidden="true">🧠</span>
+  <div class="wrap">
+    <span class="eyebrow"><i></i>ICT MNQ v48 · Micro Nasdaq · 365 dní backtestu</span>
+    <h1 id="h1" class="split" data-auto>Robot, který se učí sám<span class="dot">.</span></h1>
+    <p class="typer"><span class="sr">Obchoduje sám, učí se z chyb, hlídá pravidla Tradeify a jede jen ráno v New Yorku.</span><span aria-hidden="true">Obchoduje <b id="typed" data-words='["sám.","jen ráno v New Yorku.","s pevným stop-lossem.","podle pravidel Tradeify.","a učí se z chyb."]'></b><span class="cur"></span></span></p>
+    <div class="odo-wrap"><span class="odo" id="odo">+5 708 $</span><small>za 365 dní na 1 účtu 50 000 $. Žádný pokus Tradeify by nespálil.</small></div>
+    <div class="cta">
+      <a class="btn primary mag" href="tradeify/">Zahraj si na Tradeify challenge <span aria-hidden="true">→</span></a>
+      <a class="btn ghost mag" href="vysledky/">Všech 45 obchodů</a>
+      <a class="ring-badge" href="samouceni/" aria-label="Jak se robot učí">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="rb" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#rb" textLength="286" lengthAdjust="spacing">UČÍ SE SÁM · WALK-FORWARD · V48 ·</textPath></text></svg>
+        <span aria-hidden="true">🧠</span>
+      </a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<div class="mqwrap">
+<div class="marquee a" aria-hidden="true"><div class="track" id="mq1"></div></div>
+<div class="marquee b" aria-hidden="true"><div class="track" id="mq2"></div></div>
+</div>
+
+<section class="s-cream light">
+  <div class="blob" data-speed=".12" style="width:420px;height:420px;background:var(--green);right:-140px;top:20px"></div>
+  <div class="blob" data-speed="-.08" style="width:360px;height:360px;background:var(--blue);left:-160px;bottom:-40px;opacity:.3"></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <p class="caption reveal">Ruční trading tě stojí nervy. <span class="k">Robot nemá emoce, má</span> <span class="hl">pravidla</span><span class="k">.</span></p>
+    <div class="grid3" style="margin-top:60px">
+      <div class="rule tilt reveal"><span>😤 Bolest</span><b>Revenge trade</b><span>Po ztrátě chceš hned vrátit peníze. Bot po 450 $ ztráty za den končí.</span></div>
+      <div class="rule tilt reveal"><span>🌱 Naděje</span><b>Jen A+ setupy</b><span>RSI cross, CISD, FVG, potvrzení z ES. Když něco chybí, nevstoupí.</span></div>
+      <div class="rule tilt reveal"><span>📊 Důkaz</span><b class="num" data-count="2.218" data-dec="2">0</b><span>profit factor: na každý prodělaný dolar vydělal 2,22 $.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kapitoly" class="s-sky light">
+  <div class="blob" data-speed=".15" style="width:420px;height:420px;background:var(--sun);right:-120px;top:40px"></div>
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>4 kapitoly</span><h2 class="split">Vyber si, co chceš <span class="hl">vidět.</span></h2></div>
+      <p class="reveal">Každá kapitola má svou stránku. Mezi kapitolami můžeš přecházet i šipkami ← → na klávesnici.</p>
+    </div>
+    <div class="bento">
+      <a class="card wide c-green reveal" href="vysledky/"><span class="idx">01</span><div class="emo" aria-hidden="true">📈</div><h3>Výsledky</h3><p>Equity křivka, měsíce, modely a tabulka všech 45 obchodů.</p><span class="go">Otevřít <span aria-hidden="true">→</span></span></a>
+      <a class="card wide c-blue reveal" href="tradeify/"><span class="idx">02</span><div class="emo" aria-hidden="true">🏁</div><h3>Tradeify 50k</h3><p>Simulátor: Select nebo Growth, riziko, start. Kolikrát by bot prošel?</p><span class="go">Otevřít <span aria-hidden="true">→</span></span></a>
+      <a class="card c-sun reveal" href="samouceni/"><span class="idx">03</span><div class="emo" aria-hidden="true">🧠</div><h3>Samoučení</h3><p>Robot v terminálu a hračka na nastavení učení.</p><span class="go">Otevřít <span aria-hidden="true">→</span></span></a>
+      <a class="card c-coral reveal" href="strategie/"><span class="idx">04</span><div class="emo" aria-hidden="true">🎯</div><h3>Strategie</h3><p>Scrolluj a sleduj, jak vzniká jeden obchod.</p><span class="go">Otevřít <span aria-hidden="true">→</span></span></a>
+      <a class="card c-navy reveal" href="tradeify/#sim"><span class="idx">✓</span><div class="emo" aria-hidden="true">🏆</div><h3>2× splněno</h3><p>Bez časového limitu by bot Tradeify 50k za rok prošel dvakrát, poprvé 10. 9. 2026.</p><span class="go">Ukaž mi to <span aria-hidden="true">→</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="s-final">
+  <div class="wrap">
+    <h2 class="split">Méně hádání. Víc <em style="color:var(--sun);font-style:normal">systému</em>.</h2>
+    <p class="reveal">Pošli tenhle přehled mentorovi nebo kamarádovi z tradingu a řekni mi, co si o tom myslí.</p>
+    <button class="btn primary mag" id="share" type="button" data-confetti>Sdílet výsledky 🚀</button>
+    <p id="shared" role="status" style="margin:14px 0 0;font-weight:700"></p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <b style="color:#fff">Zdroje a poctivě</b>
+  <ol>
+    <li>Obchody: export z TradingView, strategie „ICT MNQ v48“, Deep Backtesting 365 dní, MNQ1! 1m, provize 0,5 $/kontrakt, skluz 2 ticky (staženo 11. 12. 2026).</li>
+    <li>Pravidla Tradeify 50k (cíl 3 000 $, EOD trailing drawdown 2 000 $, Select 40 % konzistence, Growth denní limit 1 250 $): přehledy <a href="https://tradeharbor.co/prop-firm-rules/tradeify" target="_blank" rel="noopener">TradeHarbor</a>, <a href="https://proea.app/en/blog/tradeify-consistency-rule" target="_blank" rel="noopener">ProEA</a> a <a href="https://www.quantvps.com/blog/tradeify-review-and-payout-rules" target="_blank" rel="noopener">QuantVPS</a> (září–prosinec 2026). Před nákupem ověř v dashboardu Tradeify.</li>
+    <li>Všechny výpočty na webu (statistiky, simulace pokusů, samoučení) běží v prohlížeči z těch samých 45 obchodů; kontroly výsledků jsou v konzoli.</li>
+  </ol>
+  <p>Backtest není záruka budoucích výsledků. Simulace přehrává skutečné obchody, ale bot ve skutečnosti velikost pozice počítá podle zůstatku, takže živě to vyjde jinak. Není to investiční doporučení. Osobní projekt, ne oficiální stránka Tradeify ani TradingView.</p>
+</div><div class="wordmark" aria-hidden="true">v48</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

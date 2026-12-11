@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projde Tradeify 50k? — ICT bot v48</title>
+<meta name="description" content="Simulace Tradeify 50k Select a Growth nad skutečnými obchody robota.">
+<meta name="theme-color" content="#0b1240">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projde Tradeify 50k? — ICT bot v48">
+<meta property="og:description" content="Simulace Tradeify 50k Select a Growth nad skutečnými obchody robota.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/ict-bot-v48/tradeify/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/ict-bot-v48/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="cs"></div><span>robot se probouzí…</span></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap"><div class="bar">
+  <a class="logo" href="../" aria-label="ICT bot v48, úvod"><svg viewBox="0 0 30 30" aria-hidden="true"><rect class="c" x="4" y="10" width="5" height="14" rx="1.5" fill="#22f59a"/><rect class="c" x="12.5" y="5" width="5" height="16" rx="1.5" fill="#ff5d6c"/><rect class="c" x="21" y="3" width="5" height="22" rx="1.5" fill="#3b6cff"/></svg><span>ICT bot v48</span></a>
+  <nav id="nav" aria-label="Stránky"><a href="../vysledky/">Výsledky</a><a href="../tradeify/" aria-current="page">Tradeify 50k</a><a href="../samouceni/">Samoučení</a><a href="../strategie/">Strategie</a></nav>
+  <button class="theme" type="button" aria-label="Přepnout světlý a tmavý režim">☀️</button>
+  <a class="btn primary mag" href="../tradeify/">Projde Tradeify? 🏁</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+</div></div></header>
+<main>
+<section class="first s-blue" id="sim">
+  <canvas id="fold" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow" style="color:#dbe4ff"><i></i>02 · Tradeify 50k</span><h1 class="split" data-auto>Projde to? Zkus to sám.</h1></div>
+      <p class="reveal" style="color:#dbe4ff">Simulátor přehrává skutečné obchody bota přes pravidla Tradeify: cíl +3 000 $, trailing drawdown 2 000 $ z konce dne. Pokus končí splněním, spálením, nebo vypršením.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel reveal ctl">
+        <div><label id="acctL">Účet</label><div class="seg" id="acct" role="group" aria-labelledby="acctL"><button type="button" data-v="Select" aria-pressed="true">Select · 40 % konzistence</button><button type="button" data-v="Growth" aria-pressed="false">Growth · denní limit</button></div></div>
+        <div><label for="maxDays">Max. délka pokusu</label><select id="maxDays"><option value="0">Bez limitu (jako Tradeify)</option><option value="30">30 dní (jako bot v testu)</option><option value="60">60 dní</option><option value="90">90 dní</option></select></div>
+        <div><label for="mul">Riziko na obchod</label><input id="mul" type="range" min="0.5" max="2" step="0.1" value="1"><span id="mulOut" style="font-weight:700"></span></div>
+        <div><label for="startM">Kdy začneš?</label><select id="startM"></select></div>
+        <p style="font-size:13px;color:#4e5680">Riziko násobí zisk i ztrátu každého obchodu (orientačně; bot ve skutečnosti mění riziko podle zůstatku 300–500 $). Spálení se kontroluje i uvnitř obchodu podle největšího pohybu proti tobě.</p>
+      </div>
+      <div class="dark-panel reveal" aria-live="polite">
+        <small style="font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#a3aad6">Výsledek</small>
+        <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="big num pos" id="passN">0</span><span id="passTxt" style="font-weight:700"></span></div>
+        <p style="margin:6px 0 14px">🔥 spáleno <b id="failN">0</b> · ⏳ vypršelo <b id="expN">0</b></p>
+        <small style="color:#a3aad6">Konzistence (Select)</small>
+        <div class="meter" id="cons" role="img" aria-label="Podíl nejlepšího dne na zisku"></div>
+        <p id="consTxt" style="font-size:14px;color:#c9cff5"></p>
+      </div>
+    </div>
+    <h3 class="reveal" style="margin:40px 0 0;color:#fff">Pokusy v čase <small style="font:500 15px var(--body);color:#dbe4ff">(klikni na pokus)</small></h3>
+    <div class="atts" id="atts"></div>
+    <div class="dark-panel reveal"><div class="chart" id="attChart" role="img" aria-label="Průběh vybraného pokusu: zisk a hranice drawdownu"><svg></svg><div class="tip"></div></div>
+      <div class="legend"><span><i style="background:#22f59a"></i>zisk pokusu</span><span><i style="background:#ff5d6c"></i>hranice drawdownu (posouvá se koncem dne)</span><span><i style="background:#ffd84d"></i>cíl</span></div></div>
+  </div>
+</section>
+
+<section class="s-sun light">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow" style="color:#5a4300"><i></i>Co z toho plyne</span><h2 class="split">Problém není drawdown. Je to <span class="hl">čas.</span></h2></div>
+      <p class="reveal" style="color:#5a4300">Bot dělá jen ~4 obchody za měsíc. Za 30 dní na 3 000 $ většinou nedojede (nejlépe +2 263 $), ale propad 2 000 $ ho v roce nesrazil ani jednou.</p>
+    </div>
+    <div class="rules">
+      <div class="rule reveal"><span>Bez limitu</span><b class="num">2× ✓</b><span>10. 9. a 20. 10. 2026</span></div>
+      <div class="rule reveal"><span>Limit 30 dní</span><b class="num">0× ✓</b><span>8 pokusů vypršelo</span></div>
+      <div class="rule reveal"><span>Spáleno</span><b class="num">0×</b><span>největší propad 967 $ z 2 000 $</span></div>
+      <div class="rule reveal"><span>Select vs Growth</span><b>stejně</b><span>nejlepší den 1 062 $ = 31 % &lt; 40 %</span></div>
+    </div>
+    <p class="reveal" style="margin-top:30px;max-width:760px;color:#5a4300">Doporučení z čísel: <b>Select</b>. Konzistenci bot splňuje sám (strop dne 1 100 $) a nemá denní limit, který by ho mohl zastavit. Growth by tu vyšel stejně, ale nic navíc nepřináší.</p>
+  </div>
+</section>
+<section class="s-next"><div class="wrap">
+  <a class="next" href="../samouceni/"><small>Další kapitola</small><h2>Samoučení</h2><span class="arr" aria-hidden="true">→</span></a>
+  <div class="pager"><a data-prev href="../vysledky/">← Výsledky</a><span>02 / 04</span><a data-next href="../samouceni/">Samoučení →</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <b style="color:#fff">Zdroje a poctivě</b>
+  <ol>
+    <li>Obchody: export z TradingView, strategie „ICT MNQ v48“, Deep Backtesting 365 dní, MNQ1! 1m, provize 0,5 $/kontrakt, skluz 2 ticky (staženo 11. 12. 2026).</li>
+    <li>Pravidla Tradeify 50k (cíl 3 000 $, EOD trailing drawdown 2 000 $, Select 40 % konzistence, Growth denní limit 1 250 $): přehledy <a href="https://tradeharbor.co/prop-firm-rules/tradeify" target="_blank" rel="noopener">TradeHarbor</a>, <a href="https://proea.app/en/blog/tradeify-consistency-rule" target="_blank" rel="noopener">ProEA</a> a <a href="https://www.quantvps.com/blog/tradeify-review-and-payout-rules" target="_blank" rel="noopener">QuantVPS</a> (září–prosinec 2026). Před nákupem ověř v dashboardu Tradeify.</li>
+    <li>Všechny výpočty na webu (statistiky, simulace pokusů, samoučení) běží v prohlížeči z těch samých 45 obchodů; kontroly výsledků jsou v konzoli.</li>
+  </ol>
+  <p>Backtest není záruka budoucích výsledků. Simulace přehrává skutečné obchody, ale bot ve skutečnosti velikost pozice počítá podle zůstatku, takže živě to vyjde jinak. Není to investiční doporučení. Osobní projekt, ne oficiální stránka Tradeify ani TradingView.</p>
+</div><div class="wordmark" aria-hidden="true">v48</div></footer>
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

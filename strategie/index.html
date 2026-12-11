@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategie — ICT bot v48</title>
+<meta name="description" content="Jak robot obchoduje: RSI cross, CISD, FVG, ES potvrzení, SL, BE a TP 2R.">
+<meta name="theme-color" content="#0b1240">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Strategie — ICT bot v48">
+<meta property="og:description" content="Jak robot obchoduje: RSI cross, CISD, FVG, ES potvrzení, SL, BE a TP 2R.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/ict-bot-v48/strategie/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/ict-bot-v48/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="cs"></div><span>robot se probouzí…</span></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap"><div class="bar">
+  <a class="logo" href="../" aria-label="ICT bot v48, úvod"><svg viewBox="0 0 30 30" aria-hidden="true"><rect class="c" x="4" y="10" width="5" height="14" rx="1.5" fill="#22f59a"/><rect class="c" x="12.5" y="5" width="5" height="16" rx="1.5" fill="#ff5d6c"/><rect class="c" x="21" y="3" width="5" height="22" rx="1.5" fill="#3b6cff"/></svg><span>ICT bot v48</span></a>
+  <nav id="nav" aria-label="Stránky"><a href="../vysledky/">Výsledky</a><a href="../tradeify/">Tradeify 50k</a><a href="../samouceni/">Samoučení</a><a href="../strategie/" aria-current="page">Strategie</a></nav>
+  <button class="theme" type="button" aria-label="Přepnout světlý a tmavý režim">☀️</button>
+  <a class="btn primary mag" href="../tradeify/">Projde Tradeify? 🏁</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+</div></div></header>
+<main>
+<section class="first s-navy">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>04 · Strategie</span><h1 class="split" data-auto>Pět kroků k jednomu obchodu.</h1></div>
+      <p class="reveal">Scrolluj a sleduj, jak robot skládá long ze 5m CISD modelu. Graf je ilustrace, ne skutečný obchod.</p>
+    </div>
+    <div class="story">
+      <div class="stage" id="stage"><svg viewBox="0 0 480 480" role="img" aria-label="Ilustrační graf svíček, na kterém přibývají kroky obchodu"></svg><div class="cap"></div></div>
+      <div>
+        <div class="sstep" data-s="1" data-cap="1 · RSI cross + vybraná likvidita"><span class="n">01</span><h3>Trh vybere likviditu</h3><p>Cena prorazí pod nedávná minima (stop-lossy ostatních) a 5m RSI překříží svou SMA pod 45. Robot si setup „nabije“ na 120 minut.</p></div>
+        <div class="sstep" data-s="2" data-cap="2 · CISD v 1H zóně + FVG"><span class="n">02</span><h3>Změna charakteru (CISD)</h3><p>5m svíčka zavře nad celou sérií poklesu. Musí to být v býčí 1H zóně, nebo v pullbacku 0,382–0,72 s POC. Pak čeká na návrat do FVG.</p></div>
+        <div class="sstep" data-s="3" data-cap="3 · ES potvrzení"><span class="n">03</span><h3>S&amp;P musí souhlasit</h3><p>ES (S&amp;P 500) má stejné RSI podmínky a poslední 5m svíčku ve směru obchodu. Když Nasdaq jde sám, robot nevstoupí.</p></div>
+        <div class="sstep" data-s="4" data-cap="4 · vstup na 30s iFVG"><span class="n">04</span><h3>Přesný vstup</h3><p>Spouštěč je 30s inverzní FVG nebo CISD; po 5 minutách bez signálu i 15s záloha. Jen 9:30–11:50 NY (15:30–17:50 Praha).</p></div>
+        <div class="sstep" data-s="5" data-cap="5 · SL, break-even, TP 2R"><span class="n">05</span><h3>Riziko je dané předem</h3><p>Stop 30–50 bodů za strukturou (dál = obchod se nebere), po 1R stop na vstup, cíl 2R (max. 90 bodů). Velikost pozice spočítá z rizika 300–500 $.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-mint light">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow"><i></i>Pevná pravidla</span><h2 class="split">Co robot nikdy neporuší.</h2></div><p class="reveal">Tahle čísla jsou natvrdo v kódu v48.</p></div>
+    <div class="rules">
+      <div class="rule tilt reveal"><span>Denní stop</span><b class="num">450 $</b><span>po ztrátě konec dne</span></div>
+      <div class="rule tilt reveal"><span>Pojistka</span><b class="num">900 $</b><span>zavře otevřený obchod</span></div>
+      <div class="rule tilt reveal"><span>Obchodů za den</span><b class="num">max 4</b><span>a max. 3 ztrátové</span></div>
+      <div class="rule tilt reveal"><span>Select strop dne</span><b class="num">1 100 $</b><span>40 % cíle − 100 $ rezerva</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-cream light">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow"><i></i>Vývoj</span><h2 class="split">Od v27 k v48.</h2></div><p class="reveal">Každá verze je jeden test. Co nefungovalo, bylo vypnuté. Shrnutí ze změnového logu v kódu.</p></div>
+    <div class="timeline"><span class="fill"></span>
+      <div class="tv reveal"><b>v32–v33</b>15m CISD model vypnutý (−3 044 $), odpoledne bez nových vstupů.</div>
+      <div class="tv reveal"><b>v34</b>Vstupy jen 9:30–11:50 NY: odpoledne prodělávalo.</div>
+      <div class="tv reveal"><b>v36</b>Continuation nikdy proti směru dne. Short continuation vypnutý (25 obchodů, 0 výher).</div>
+      <div class="tv reveal"><b>v39</b>TP 2,0R místo 2,5R: obchody se otáčely těsně pod cílem.</div>
+      <div class="tv reveal"><b>v44</b>Nejlepší z verzí: celá pozice na 2R, BE po 1R. Rozdělený výstup se neosvědčil.</div>
+      <div class="tv reveal"><b>v45</b>Bez „dohánění“: riziko 300 / 350 / 400 / 500 $ podle zisku pokusu.</div>
+      <div class="tv reveal"><b>v47</b>5m CISD se nebere při vysoké volatilitě (denní ATR &gt; 1,15× průměr).</div>
+      <div class="tv reveal"><b>v48</b>Tradeify Select / Growth, EOD drawdown, 40 % konzistence a samoučení v Pine. 🤖</div>
+    </div>
+  </div>
+</section>
+<section class="s-next"><div class="wrap">
+  <a class="next" href="../"><small>Další kapitola</small><h2>Zpět na úvod</h2><span class="arr" aria-hidden="true">→</span></a>
+  <div class="pager"><a data-prev href="../samouceni/">← Samoučení</a><span>04 / 04</span><a data-next href="../">Úvod →</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <b style="color:#fff">Zdroje a poctivě</b>
+  <ol>
+    <li>Obchody: export z TradingView, strategie „ICT MNQ v48“, Deep Backtesting 365 dní, MNQ1! 1m, provize 0,5 $/kontrakt, skluz 2 ticky (staženo 11. 12. 2026).</li>
+    <li>Pravidla Tradeify 50k (cíl 3 000 $, EOD trailing drawdown 2 000 $, Select 40 % konzistence, Growth denní limit 1 250 $): přehledy <a href="https://tradeharbor.co/prop-firm-rules/tradeify" target="_blank" rel="noopener">TradeHarbor</a>, <a href="https://proea.app/en/blog/tradeify-consistency-rule" target="_blank" rel="noopener">ProEA</a> a <a href="https://www.quantvps.com/blog/tradeify-review-and-payout-rules" target="_blank" rel="noopener">QuantVPS</a> (září–prosinec 2026). Před nákupem ověř v dashboardu Tradeify.</li>
+    <li>Všechny výpočty na webu (statistiky, simulace pokusů, samoučení) běží v prohlížeči z těch samých 45 obchodů; kontroly výsledků jsou v konzoli.</li>
+  </ol>
+  <p>Backtest není záruka budoucích výsledků. Simulace přehrává skutečné obchody, ale bot ve skutečnosti velikost pozice počítá podle zůstatku, takže živě to vyjde jinak. Není to investiční doporučení. Osobní projekt, ne oficiální stránka Tradeify ani TradingView.</p>
+</div><div class="wordmark" aria-hidden="true">v48</div></footer>
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
